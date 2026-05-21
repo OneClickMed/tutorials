@@ -102,7 +102,7 @@ function TutorialsPageContent() {
     setRole('');
     setProduct('');
     setTag('');
-    router.replace('/');
+    router.replace('/tutorials');
   }
 
   function handleSearch(e) {

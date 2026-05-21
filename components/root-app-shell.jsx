@@ -19,6 +19,7 @@ export default function RootAppShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const [session, setSession] = useState(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const isLogin = pathname === '/login';
 
@@ -49,7 +50,7 @@ export default function RootAppShell({ children }) {
       {
         label: 'Content',
         items: [
-          { key: 'tutorials', label: 'Tutorials', icon: 'tutorials', href: '/', active: pathname === '/' || pathname.startsWith('/tutorials') },
+          { key: 'tutorials', label: 'Tutorials', icon: 'tutorials', href: '/tutorials', active: pathname.startsWith('/tutorials') },
           ...(session ? [{ key: 'dashboard', label: 'Dashboard', icon: 'dashboard', href: '/dashboard', active: pathname.startsWith('/dashboard') }] : []),
         ],
       },
@@ -59,7 +60,7 @@ export default function RootAppShell({ children }) {
           key: val,
           label,
           icon,
-          href: `/?role=${val}`,
+          href: `/tutorials?role=${val}`,
           active: false,
         })),
       },
@@ -70,12 +71,14 @@ export default function RootAppShell({ children }) {
   if (isLogin) return children;
 
   return (
-    <div className="ocm-shell">
+    <div className={`ocm-shell${sidebarCollapsed ? ' is-collapsed' : ''}`}>
       <AppSidebar
         variant="ocm"
         brandName="OneClickMed"
         brandSub="Tutorials"
         brandLogoSrc="/oneclickmed-logo.png"
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
         sections={sections}
         footer={session ? {
           initials,

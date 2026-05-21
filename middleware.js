@@ -16,7 +16,7 @@ export function middleware(request) {
     return NextResponse.next();
   }
 
-  if (PUBLIC_PATHS.has(pathname) || pathname.startsWith('/tutorials/')) {
+  if (PUBLIC_PATHS.has(pathname) || pathname === '/tutorials' || pathname.startsWith('/tutorials/')) {
     return NextResponse.next();
   }
 

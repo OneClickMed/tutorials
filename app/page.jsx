@@ -1,1 +1,5 @@
-export { default } from './tutorials/page';
+import { redirect } from 'next/navigation';
+
+export default function HomePage() {
+  redirect('/tutorials');
+}

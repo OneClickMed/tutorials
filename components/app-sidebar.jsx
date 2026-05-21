@@ -56,11 +56,13 @@ export default function AppSidebar({
   brandName,
   brandSub,
   brandLogoSrc,
+  collapsed = false,
+  onToggleCollapse,
   sections,
   footer,
 }) {
   return (
-    <aside className="ocm-sidebar">
+    <aside className={`ocm-sidebar${collapsed ? ' is-collapsed' : ''}`}>
       <div className={cx(variant, 'brand')}>
         <div>
           <div className={cx(variant, 'name')}>
@@ -72,6 +74,21 @@ export default function AppSidebar({
           </div>
           <div className={cx(variant, 'sub')}>{brandSub}</div>
         </div>
+        <button
+          type="button"
+          className={cx(variant, 'collapse-btn')}
+          onClick={onToggleCollapse}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            {collapsed ? (
+              <path d="M5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            ) : (
+              <path d="M9 3L5 7l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            )}
+          </svg>
+        </button>
       </div>
 
       {sections.map((section) => (

@@ -89,7 +89,7 @@ export default function TutorialDetailPage({ params }) {
     <main className="ocm-main">
           <div className="ocm-topbar">
             <div className="tb-breadcrumb">
-              <Link href="/">Tutorials</Link>
+              <Link href="/tutorials">Tutorials</Link>
               <span className="tb-chevron">›</span>
               <span className="active">Loading…</span>
             </div>
@@ -111,12 +111,12 @@ export default function TutorialDetailPage({ params }) {
     <main className="ocm-main">
           <div className="ocm-topbar">
             <div className="tb-breadcrumb">
-              <Link href="/">Tutorials</Link>
+              <Link href="/tutorials">Tutorials</Link>
               <span className="tb-chevron">›</span>
               <span className="active">Not found</span>
             </div>
             <div className="tb-right">
-              <Link href="/" className="tb-btn">← Back</Link>
+              <Link href="/tutorials" className="tb-btn">← Back</Link>
             </div>
           </div>
           <div className="ocm-err-box">✕ {error}</div>
@@ -129,7 +129,7 @@ export default function TutorialDetailPage({ params }) {
             </span>
             <span className="detail-text-strong">Tutorial not found</span>
             <span className="detail-text-normal">It may have been removed or the link is incorrect</span>
-            <Link href="/" className="tb-btn detail-mt-8">← All tutorials</Link>
+            <Link href="/tutorials" className="tb-btn detail-mt-8">← All tutorials</Link>
           </div>
         </main>
   );
@@ -143,12 +143,12 @@ export default function TutorialDetailPage({ params }) {
           {/* Topbar */}
           <div className="ocm-topbar">
             <div className="tb-breadcrumb">
-              <Link href="/">Tutorials</Link>
+              <Link href="/tutorials">Tutorials</Link>
               <span className="tb-chevron">›</span>
               <span className="active">{titleShort}</span>
             </div>
             <div className="tb-right">
-              <Link href="/" className="tb-btn">← All tutorials</Link>
+              <Link href="/tutorials" className="tb-btn">← All tutorials</Link>
             </div>
           </div>
 
@@ -170,7 +170,7 @@ export default function TutorialDetailPage({ params }) {
               {ytId ? (
                 <div className="yt-wrapper">
                   <iframe
-                    src={`https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`}
+                    src={`https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&controls=0&disablekb=1&fs=0`}
                     title="Tutorial video"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
