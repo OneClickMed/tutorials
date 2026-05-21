@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import TutorialCard from '../../components/tutorial-card.jsx';
 
@@ -37,7 +37,7 @@ function SkeletonCard() {
   );
 }
 
-export default function TutorialsPage() {
+function TutorialsPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -296,5 +296,13 @@ export default function TutorialsPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function TutorialsPage() {
+  return (
+    <Suspense fallback={<main className="ocm-main"><div className="tutorials-page"><p className="tutorials-header__count">Loading tutorials…</p></div></main>}>
+      <TutorialsPageContent />
+    </Suspense>
   );
 }
