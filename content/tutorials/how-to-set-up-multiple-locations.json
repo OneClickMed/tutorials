@@ -1,0 +1,51 @@
+{
+  "title": "How to set up multiple locations",
+  "slug": "how-to-set-up-multiple-locations",
+  "videoDescription": "Add hospital branches and confirm they are available for staff assignments.",
+  "subTopic": "Account Management",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "admin"
+  ],
+  "beforeYouStart": "Use an account with access to the Locations tab. Each location represents a physical branch. The default location stays active.",
+  "steps": [
+    {
+      "id": "step-open-locations",
+      "title": "Open the Locations tab",
+      "instructions": "Select Account Management in the sidebar. Open the Locations tab and find Hospital locations."
+    },
+    {
+      "id": "step-enter-location",
+      "title": "Enter the branch details",
+      "instructions": "Select Add location. In Add hospital location, enter Location name and Code. Add Address and Phone if available.",
+      "note": {
+        "type": "tip",
+        "text": "For example, enter North Clinic as the location name and NORTH as its code."
+      }
+    },
+    {
+      "id": "step-save-location",
+      "title": "Save and check the branch",
+      "instructions": "Select Save. Confirm that the new branch appears as Active. Repeat for each additional branch."
+    },
+    {
+      "id": "step-assign-staff",
+      "title": "Assign staff to the branch",
+      "instructions": "Open Staff and check the Locations field when adding or editing a staff member. Select the branches where that person works."
+    }
+  ],
+  "expectedResult": "The branches appear as Active in Hospital locations and can be selected in staff assignments.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857598,
+  "relatedTutorials": [
+    {
+      "title": "How to add new staff",
+      "href": "/tutorials/local-how-to-add-new-staff"
+    },
+    {
+      "title": "How to manage the hospital account",
+      "href": "/tutorials/local-how-to-manage-the-hospital-account"
+    }
+  ]
+}

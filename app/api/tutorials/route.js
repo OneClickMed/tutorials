@@ -1,72 +1,57 @@
 import { NextResponse } from 'next/server';
-import { getDb } from '../../../lib/firebaseAdmin.js';
 import { getSessionFromRequest } from '../../../lib/sessionAuth.js';
-import { indexTutorial, searchTutorials } from '../../../lib/oneclickmed/algolia.js';
 import {
   PRODUCT_OPTIONS,
   STATUS_OPTIONS,
   TUTORIAL_ROLES,
   validateTutorialPayload,
 } from '../../../lib/oneclickmed/config.js';
+import { createLocalTutorial, listLocalTutorials } from '../../../lib/oneclickmed/local-tutorials.js';
+import { getTutorialRoles } from '../../../lib/oneclickmed/tutorial-details.js';
 
 function normalize(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function requireSession(request) {
-  const session = getSessionFromRequest(request);
-  if (!session) {
-    return { ok: false, response: NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 }) };
-  }
-  return { ok: true, session };
-}
-
-function mapDoc(doc) {
-  const data = doc.data() || {};
-  return {
-    id: doc.id,
-    ...data,
-  };
-}
-
 export async function POST(request) {
-  const auth = requireSession(request);
-  if (!auth.ok) return auth.response;
+  if (!getSessionFromRequest(request)) {
+    return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+  }
 
-  const body = await request.json().catch(() => ({}));
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return NextResponse.json({ ok: false, error: 'Expected a tutorial object' }, { status: 400 });
+  }
   const validated = validateTutorialPayload(body);
-
   if (validated.errors.length) {
     return NextResponse.json({ ok: false, error: validated.errors.join('; ') }, { status: 400 });
   }
 
-  const db = getDb();
   const now = Date.now();
-  const tutorialRef = db.collection('tutorials').doc();
-
-  const tutorial = {
-    ...validated.data,
-    createdAtMs: now,
-    updatedAtMs: now,
-    createdByUid: auth.session.uid || null,
-    createdByName: auth.session.staffName || auth.session.uid || 'Unknown',
-  };
-
-  await tutorialRef.set(tutorial);
-
-  const tutorialWithId = { id: tutorialRef.id, ...tutorial };
-  let algolia = { ok: false, skipped: true, reason: 'Not attempted' };
-  try {
-    algolia = await indexTutorial(tutorialWithId);
-  } catch (error) {
-    algolia = { ok: false, skipped: false, reason: error.message || 'Algolia indexing failed' };
+  const tutorial = await createLocalTutorial({ ...validated.data, createdAtMs: now, updatedAtMs: now });
+  if (!tutorial) {
+    return NextResponse.json({ ok: false, error: 'Tutorial already exists' }, { status: 409 });
   }
+  return NextResponse.json({ ok: true, tutorial });
+}
 
-  return NextResponse.json({
-    ok: true,
-    tutorial: tutorialWithId,
-    algolia,
-  });
+function matchesTutorial(tutorial, { role, status, tag, subTopic, area, product, query }) {
+  if (role && !getTutorialRoles(tutorial).includes(role)) return false;
+  if (status && (tutorial.status || 'draft') !== status) return false;
+  if (tag && !tutorial.tags?.includes(tag)) return false;
+  if (subTopic && !normalize(tutorial.subTopic).toLowerCase().includes(subTopic.toLowerCase())) return false;
+  if (area && tutorial.subTopic !== area) return false;
+  if (product && tutorial.product !== product) return false;
+  if (!query) return true;
+
+  const keyword = query.toLowerCase();
+  return [
+    tutorial.title, tutorial.videoDescription, tutorial.subTopic, tutorial.body, tutorial.beforeYouStart,
+    ...getTutorialRoles(tutorial), ...(tutorial.tags || []),
+    ...(tutorial.steps || []).flatMap((step) => [
+      step.title, step.instructions, ...Object.values(step.roleInstructions || {}),
+    ]),
+  ].some((value) => normalize(value).toLowerCase().includes(keyword));
 }
 
 export async function GET(request) {
@@ -78,10 +63,11 @@ export async function GET(request) {
   const tag = normalize(searchParams.get('tag')).toLowerCase();
   const product = normalize(searchParams.get('product'));
   const subTopic = normalize(searchParams.get('subTopic'));
+  const area = normalize(searchParams.get('area'));
   const status = normalize(searchParams.get('status')).toLowerCase();
   const includeDrafts = searchParams.get('includeDrafts') === '1' || searchParams.get('includeDrafts') === 'true';
-  const limit = Math.min(50, Math.max(1, Number(searchParams.get('limit') || 20)));
-  const effectiveStatus = includeDrafts && session ? '' : (status || 'published');
+  const limit = Math.min(50, Math.max(1, Number.parseInt(searchParams.get('limit'), 10) || 20));
+  const effectiveStatus = session ? (includeDrafts ? '' : status || 'published') : 'published';
 
   if (role && !TUTORIAL_ROLES.includes(role)) {
     return NextResponse.json({ ok: false, error: `Invalid role. Allowed: ${TUTORIAL_ROLES.join(', ')}` }, { status: 400 });
@@ -89,52 +75,17 @@ export async function GET(request) {
   if (product && !PRODUCT_OPTIONS.includes(product)) {
     return NextResponse.json({ ok: false, error: `Invalid product. Allowed: ${PRODUCT_OPTIONS.join(', ')}` }, { status: 400 });
   }
-  if (effectiveStatus && !STATUS_OPTIONS.includes(effectiveStatus)) {
+  if (status && !STATUS_OPTIONS.includes(status)) {
     return NextResponse.json({ ok: false, error: `Invalid status. Allowed: ${STATUS_OPTIONS.join(', ')}` }, { status: 400 });
   }
 
-  if (query) {
-    try {
-      const result = await searchTutorials({ query, role, tag, product, subTopic, status: effectiveStatus, page: 0, hitsPerPage: limit });
-      const tutorials = (result.hits || []).map((hit) => ({
-        id: hit.id || hit.objectID,
-        title: hit.title,
-        slug: hit.slug,
-        videoLink: hit.videoLink,
-        videoDescription: hit.videoDescription,
-        videoBy: hit.videoBy,
-        body: hit.body,
-        product: hit.product,
-        role: hit.role || hit.category,
-        status: hit.status || 'draft',
-        subTopic: hit.subTopic || '',
-        tags: hit.tags || [],
-        createdAtMs: hit.createdAtMs,
-        createdByName: hit.createdByName || null,
-      }));
-
-      return NextResponse.json({
-        ok: true,
-        source: result.disabled ? 'firestore_fallback' : 'algolia',
-        tutorials,
-        total: result.nbHits ?? tutorials.length,
-      });
-    } catch (error) {
-      return NextResponse.json({ ok: false, error: error.message || 'Search failed' }, { status: 500 });
-    }
-  }
-
-  const db = getDb();
-  let ref = db.collection('tutorials').orderBy('createdAtMs', 'desc').limit(limit);
-  // Keep query backward-compatible with older docs that still use `category`
-  if (product) ref = ref.where('product', '==', product);
-
-  const snap = await ref.get();
-  let tutorials = snap.docs.map(mapDoc);
-  if (role) tutorials = tutorials.filter((item) => (item.role || item.category) === role);
-  if (effectiveStatus) tutorials = tutorials.filter((item) => (item.status || 'draft') === effectiveStatus);
-  if (tag) tutorials = tutorials.filter((item) => Array.isArray(item.tags) && item.tags.includes(tag));
-  if (subTopic) tutorials = tutorials.filter((item) => String(item.subTopic || '').toLowerCase().includes(subTopic.toLowerCase()));
-
-  return NextResponse.json({ ok: true, source: 'firestore', tutorials, total: tutorials.length });
+  const filters = { role, tag, product, subTopic, area, query, status: effectiveStatus };
+  const tutorials = (await listLocalTutorials()).filter((item) => matchesTutorial(item, filters));
+  tutorials.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+  return NextResponse.json({
+    ok: true,
+    source: 'local',
+    tutorials: tutorials.slice(0, limit),
+    total: tutorials.length,
+  });
 }

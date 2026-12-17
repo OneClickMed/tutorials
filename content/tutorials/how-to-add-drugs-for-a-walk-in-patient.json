@@ -1,0 +1,43 @@
+{
+  "title": "How to add drugs for a walk-in patient",
+  "slug": "how-to-add-drugs-for-a-walk-in-patient",
+  "videoDescription": "Add pharmacy stock items to a walk-in transaction and hand it off for payment.",
+  "subTopic": "Pharmacy",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "pharmacy"
+  ],
+  "beforeYouStart": "Use the Pharmacy Dispensary when Walk-in pharmacy is enabled. This workflow records items for a walk-in transaction.",
+  "steps": [
+    {
+      "id": "step-open-dispensary",
+      "title": "Open Dispensary and find the product",
+      "instructions": "Select Dispensary in the Pharmacy sidebar. Use Search to find the required stock item."
+    },
+    {
+      "id": "step-add-item",
+      "title": "Add products and check the quantities",
+      "instructions": "Select the plus icon on the product row. Review the item in Dispensed Items and adjust the quantity. Repeat for additional products."
+    },
+    {
+      "id": "step-process-payment",
+      "title": "Enter the patient details and save",
+      "instructions": "Select Process Payment. In Patient's Information, enter First Name, Last Name, Gender, and Phone Number, then select Save."
+    },
+    {
+      "id": "step-confirm-handoff",
+      "title": "Confirm the handoff",
+      "instructions": "Look for “Please proceed to the front desk to make payment”. Follow that instruction for the walk-in transaction."
+    }
+  ],
+  "expectedResult": "The Dispensary clears the saved transaction and shows the payment handoff message.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857586,
+  "relatedTutorials": [
+    {
+      "title": "How to view pharmacy inventory",
+      "href": "/tutorials/local-how-to-view-pharmacy-inventory"
+    }
+  ]
+}

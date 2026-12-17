@@ -1,0 +1,43 @@
+{
+  "title": "How to add new staff",
+  "slug": "how-to-add-new-staff",
+  "videoDescription": "Create a staff account with the appropriate role and location access.",
+  "subTopic": "Staff",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "admin"
+  ],
+  "beforeYouStart": "Have the staff member’s contact details, role, and assigned locations ready.",
+  "steps": [
+    {
+      "id": "step-open-staff",
+      "title": "Open Staff Management",
+      "instructions": "Select Staff in the sidebar. On Staff Management, select Add New Staff."
+    },
+    {
+      "id": "step-enter-staff",
+      "title": "Enter the staff details",
+      "instructions": "Complete First Name, Last Name, Email Address, and Phone Number. Select the appropriate Role and Status."
+    },
+    {
+      "id": "step-assign-locations",
+      "title": "Set location access",
+      "instructions": "In Locations, select the branches where the staff member works. Review any access options shown for the selected role."
+    },
+    {
+      "id": "step-save-staff",
+      "title": "Save and check the staff list",
+      "instructions": "Select Save. Look for “New Staff Added” and confirm that the person appears in Staff Management."
+    }
+  ],
+  "expectedResult": "The staff member appears in Staff Management with the chosen role and status.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857587,
+  "relatedTutorials": [
+    {
+      "title": "How to set up multiple locations",
+      "href": "/tutorials/local-how-to-set-up-multiple-locations"
+    }
+  ]
+}

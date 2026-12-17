@@ -1,0 +1,47 @@
+{
+  "title": "How to set up service payment",
+  "slug": "how-to-set-up-service-payment",
+  "videoDescription": "Set a service price and verify the amount in Payments Setup.",
+  "subTopic": "Billing Setup",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "admin"
+  ],
+  "beforeYouStart": "Use this workflow to configure a price that staff can use when billing a service.",
+  "steps": [
+    {
+      "id": "step-open-pricing",
+      "title": "Open Payments Setup",
+      "instructions": "Select Service Payment in the sidebar. On Payment Records, select Pricing Setup."
+    },
+    {
+      "id": "step-choose-service-type",
+      "title": "Choose the service type",
+      "instructions": "On Payments Setup, choose the relevant pricing category, such as General Consultation or Procedure, then select Set New Pricing."
+    },
+    {
+      "id": "step-enter-price",
+      "title": "Enter the service name and fee",
+      "instructions": "In Set Pricing Details, enter the name and fee for the selected category. For General Consultation, the fields are Consultation Name and Consultation Fee. If a separate contract price applies, use Add Payer Rule and select the Payer Contract."
+    },
+    {
+      "id": "step-save-price",
+      "title": "Save and confirm the amount",
+      "instructions": "Select Save. Look for “New Pricing Added”, then confirm the service and fee in the selected category."
+    }
+  ],
+  "expectedResult": "The service appears in Payments Setup under the selected pricing category.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857601,
+  "relatedTutorials": [
+    {
+      "title": "How to set up payer contracts",
+      "href": "/tutorials/local-how-to-set-up-payer-contracts"
+    },
+    {
+      "title": "How to add and pay bills for a patient",
+      "href": "/tutorials/local-how-to-add-and-pay-bills-for-a-patient"
+    }
+  ]
+}

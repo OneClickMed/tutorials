@@ -1,0 +1,38 @@
+{
+  "title": "How to view pharmacy inventory",
+  "slug": "how-to-view-pharmacy-inventory",
+  "videoDescription": "Find a pharmacy product and check its stock at the active location.",
+  "subTopic": "Pharmacy",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "pharmacy"
+  ],
+  "beforeYouStart": "Use the Pharmacy module. Have the product name or Product ID ready if you need a specific item.",
+  "steps": [
+    {
+      "id": "step-open-inventory",
+      "title": "Open Inventory",
+      "instructions": "Select Inventory in the Pharmacy sidebar."
+    },
+    {
+      "id": "step-search-inventory",
+      "title": "Find a product",
+      "instructions": "Use Search by name or Product ID to narrow the results. Clear the search to return to the full list."
+    },
+    {
+      "id": "step-read-stock",
+      "title": "Read the stock information",
+      "instructions": "Locate the matching item and review the quantity and status shown on its row."
+    }
+  ],
+  "expectedResult": "The Inventory table shows the matching product and its stock information.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857607,
+  "relatedTutorials": [
+    {
+      "title": "How to add drugs for a walk-in patient",
+      "href": "/tutorials/local-how-to-add-drugs-for-a-walk-in-patient"
+    }
+  ]
+}

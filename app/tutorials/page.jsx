@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import TutorialCard from '../../components/tutorial-card.jsx';
+import { getTutorialRoles } from '../../lib/oneclickmed/tutorial-details.js';
 
 const ROLES = ['','front_desk','admin','doctor','nurse','billing','lab','pharmacy','operations'];
 const PRODUCT_OPTIONS = ['', 'Beta Health', 'Digital Health EHR'];
@@ -45,58 +46,58 @@ function TutorialsPageContent() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [allItems, setAllItems] = useState([]);
-  const [session, setSession] = useState(null);
+  const activeRequest = useRef(null);
 
   const [query, setQuery] = useState('');
   const [role, setRole] = useState(searchParams.get('role') || '');
   const [tag, setTag] = useState('');
-  const [product, setProduct] = useState('');
+  const [product, setProduct] = useState(searchParams.get('product') || '');
+  const area = searchParams.get('area') || '';
 
   // Filtered view — pure client-side, no re-fetch
   const items = allItems.filter((item) => {
-    if (role && (item.role || item.category || '').toLowerCase() !== role) return false;
+    if (role && !getTutorialRoles(item).some((value) => value.toLowerCase() === role)) return false;
+    if (area && (item.subTopic || '').toLowerCase() !== area.toLowerCase()) return false;
     if (product && item.product !== product) return false;
     if (tag && !(item.tags || []).includes(tag)) return false;
     return true;
   });
 
   useEffect(() => {
-    async function boot() {
-      const res = await fetch('/api/auth/session');
-      const payload = await res.json().catch(() => ({}));
-      if (res.ok && payload?.authenticated) setSession(payload.session || null);
-      else setSession(null);
-      await fetchByQuery('');
-      setLoading(false);
-    }
-    boot();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router]);
-
-  useEffect(() => {
-    const roleFromUrl = searchParams.get('role') || '';
-    if (roleFromUrl !== role) setRole(roleFromUrl);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setRole(searchParams.get('role') || '');
+    setProduct(searchParams.get('product') || '');
   }, [searchParams]);
 
-  // Only hits the API for keyword searches; filters are applied client-side
-  async function fetchByQuery(q) {
+  const fetchByQuery = useCallback(async (q, scope = area) => {
+    activeRequest.current?.abort();
+    const controller = new AbortController();
+    activeRequest.current = controller;
     setBusy(true);
     setError('');
     const qs = new URLSearchParams();
     if (q) qs.set('query', q);
+    if (scope) qs.set('area', scope);
     qs.set('status', 'published');
+    qs.set('limit', '50');
     try {
-      const res = await fetch(`/api/tutorials?${qs}`);
+      const res = await fetch(`/api/tutorials?${qs}`, { signal: controller.signal });
       const payload = await res.json().catch(() => ({}));
       if (!res.ok || !payload?.ok) throw new Error(payload?.error || 'Unable to load tutorials');
-      setAllItems(payload.tutorials || []);
+      if (!controller.signal.aborted) setAllItems(payload.tutorials || []);
     } catch (e) {
-      setError(e.message || 'Unable to load tutorials');
+      if (!controller.signal.aborted) setError(e.message || 'Unable to load tutorials');
     } finally {
-      setBusy(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+        setBusy(false);
+      }
     }
-  }
+  }, [area]);
+
+  useEffect(() => {
+    fetchByQuery('');
+    return () => activeRequest.current?.abort();
+  }, [fetchByQuery]);
 
   function clearClientFilters() {
     setRole('');
@@ -107,12 +108,20 @@ function TutorialsPageContent() {
 
   function handleSearch(e) {
     e?.preventDefault();
-    clearClientFilters();
+    setRole('');
+    setProduct('');
+    setTag('');
     fetchByQuery(query);
   }
   function handleKeyDown(e) { if (e.key === 'Enter') handleSearch(); }
 
-  const activeFilters = [role, product].filter(Boolean);
+  const activeFilters = [role, product, area].filter(Boolean);
+
+  function clearArea() {
+    const params = new URLSearchParams(searchParams);
+    params.delete('area');
+    router.replace(params.size ? '/tutorials?' + params : '/tutorials');
+  }
 
   return (
     <main className="ocm-main">
@@ -122,7 +131,7 @@ function TutorialsPageContent() {
         <div className="tutorials-header">
           <div className="tutorials-header__breadcrumb">Tutorials</div>
           <h1 className="tutorials-header__title">
-            {role ? `${getRoleTitle(role)} tutorials` : 'All tutorials'}
+            {area || (role ? `${getRoleTitle(role)} tutorials` : 'All tutorials')}
           </h1>
           {!loading && (
             <p className="tutorials-header__count">
@@ -142,6 +151,7 @@ function TutorialsPageContent() {
               <path d="M10.5 10.5L13 13" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
             </svg>
             <input
+              id="tutorial-search"
               className="tutorials-search__input"
               type="text"
               placeholder="Search by title, topic, or role…"
@@ -181,22 +191,26 @@ function TutorialsPageContent() {
 
           <div className="tutorials-filter-row">
             <div className="tutorials-filter-group">
+              <label className="sr-only" htmlFor="tutorial-role-filter">Filter by role</label>
               <select
+                id="tutorial-role-filter"
+                name="role"
                 className="tutorials-select"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                aria-label="Filter by role"
               >
                 {ROLES.map((r) => (
                   <option key={r} value={r}>{r ? getRoleTitle(r) : 'All roles'}</option>
                 ))}
               </select>
 
+              <label className="sr-only" htmlFor="tutorial-product-filter">Filter by product</label>
               <select
+                id="tutorial-product-filter"
+                name="product"
                 className="tutorials-select"
                 value={product}
                 onChange={(e) => setProduct(e.target.value)}
-                aria-label="Filter by product"
               >
                 {PRODUCT_OPTIONS.map((p) => (
                   <option key={p} value={p}>{p || 'All products'}</option>
@@ -237,7 +251,7 @@ function TutorialsPageContent() {
               <button
                 className="tutorials-clear-all"
                 type="button"
-                onClick={() => { setRole(''); setProduct(''); }}
+                onClick={clearClientFilters}
               >
                 Clear all
               </button>
@@ -286,7 +300,7 @@ function TutorialsPageContent() {
                 <button
                   className="tutorials-empty__reset"
                   type="button"
-                  onClick={() => { setRole(''); setProduct(''); setQuery(''); fetchByQuery(''); }}
+                  onClick={() => { clearClientFilters(); setQuery(''); fetchByQuery(''); }}
                 >
                   Reset filters
                 </button>

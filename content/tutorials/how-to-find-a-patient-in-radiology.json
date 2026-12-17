@@ -1,0 +1,36 @@
+{
+  "title": "How to find a patient in Radiology",
+  "slug": "how-to-find-a-patient-in-radiology",
+  "videoDescription": "Find a patient with imaging orders and open their details.",
+  "subTopic": "Radiology",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [],
+  "beforeYouStart": "Use the Radiology module and check the active location. Patient List shows patients with imaging orders at that location.",
+  "steps": [
+    {
+      "id": "step-open-patient-list",
+      "title": "Open Patient List",
+      "instructions": "On Department overview, select Find patient."
+    },
+    {
+      "id": "step-search-patient",
+      "title": "Search by name or OCM ID",
+      "instructions": "Use Search name or OCM ID. If names match, use the OCM ID to identify the right record."
+    },
+    {
+      "id": "step-open-details",
+      "title": "Open the patient details",
+      "instructions": "Select View details on the matching row to review the patient’s imaging activity."
+    }
+  ],
+  "expectedResult": "The matching patient’s radiology details open.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857592,
+  "relatedTutorials": [
+    {
+      "title": "How to view the radiology queue",
+      "href": "/tutorials/local-how-to-view-the-radiology-queue"
+    }
+  ]
+}

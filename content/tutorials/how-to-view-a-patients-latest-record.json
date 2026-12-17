@@ -1,0 +1,38 @@
+{
+  "title": "How to view a patient’s latest record",
+  "slug": "how-to-view-a-patients-latest-record",
+  "videoDescription": "Find a patient and review the newest visit in their records.",
+  "subTopic": "Patient Records",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "doctor"
+  ],
+  "beforeYouStart": "Patient’s Records shows visit history, with the newest visits first.",
+  "steps": [
+    {
+      "id": "step-find-patient",
+      "title": "Find the patient",
+      "instructions": "Select All Patients in the Doctor sidebar. On Patients, use Search by name, Patient ID, or Internal ID."
+    },
+    {
+      "id": "step-open-records",
+      "title": "Open Patient’s Records",
+      "instructions": "Confirm the patient and select View details on the matching row."
+    },
+    {
+      "id": "step-check-latest-visit",
+      "title": "Review the newest visit",
+      "instructions": "Check the date on the first visit in the list. Review the displayed sections, and use the visit list to jump to a different date if needed."
+    }
+  ],
+  "expectedResult": "You can see the newest visit and review the information recorded for it.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857604,
+  "relatedTutorials": [
+    {
+      "title": "How to view the latest nurse and doctor notes",
+      "href": "/tutorials/local-how-to-view-the-latest-nurse-and-doctor-notes"
+    }
+  ]
+}

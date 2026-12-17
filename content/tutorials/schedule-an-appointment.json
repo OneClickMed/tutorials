@@ -1,0 +1,77 @@
+{
+  "title": "Schedule an appointment",
+  "videoDescription": "Book a patient’s appointment in Digital Health EHR and verify whether it was saved as Confirmed or Pending.",
+  "subTopic": "Appointments",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "front_desk",
+    "doctor",
+    "nurse"
+  ],
+  "prerequisites": [],
+  "steps": [
+    {
+      "id": "step-open-scheduling",
+      "title": "Open Book Appointments",
+      "instructions": "Select Appointments in the sidebar. On the Appointments page, select Book Appointment. The Book Appointments screen opens with Patient information at the top."
+    },
+    {
+      "id": "step-find-patient",
+      "title": "Find the patient",
+      "instructions": "Under Patient information, keep Existing patient selected. Enter the patient’s OCM ID or Internal ID and select Find patient. Check the name and ID on the patient card before continuing. If the person has no patient record, select Unregistered patient instead and enter Full name. Phone and Email are optional.",
+      "note": {
+        "type": "warning",
+        "text": "If you see “Link this patient to the hospital at Front Desk before booking,” have Front Desk link the existing record before continuing."
+      }
+    },
+    {
+      "id": "step-assign-staff",
+      "title": "Set who will see the patient",
+      "instructions": "Under Appointment details, check Assigned staff. For doctors and nurses booking for themselves, this field is filled in automatically. You can also add a Service or Note if needed.",
+      "roleInstructions": {
+        "front_desk": "Open Select staff member and choose the practitioner who will see the patient. The list shows active staff assigned to your current location."
+      }
+    },
+    {
+      "id": "step-select-date",
+      "title": "Choose the appointment date",
+      "instructions": "Under Schedule, select Choose a date and pick the day the patient should attend. The form loads times for the assigned staff member on that date."
+    },
+    {
+      "id": "step-select-time",
+      "title": "Choose the appointment time",
+      "instructions": "Open Select an available time and select a slot. If the assigned staff member has no saved schedule, the form shows Choose a time. Use that picker to set the time.",
+      "note": {
+        "type": "tip",
+        "text": "If you see No available times for this date, choose another date. If the times fail to load, select Retry availability."
+      }
+    },
+    {
+      "id": "step-save",
+      "title": "Book the appointment",
+      "instructions": "Review the patient, assigned staff member, date, and time. Select Book Appointment at the bottom of the form. Wait for “Appointment booked successfully.” The form clears when the booking is saved."
+    },
+    {
+      "id": "step-verify",
+      "title": "Check the saved booking and its status",
+      "instructions": "Select Back. On the Appointments page, open All appointments and find the booking on the date you chose. Check the patient, assigned staff member, date, time, and status. A Confirmed booking is ready. A Pending booking is saved and appears under Requests while it awaits approval.",
+      "note": {
+        "type": "tip",
+        "text": "A booking can remain Pending if automatic approval is off or the time is already occupied. Only the assigned clinician can approve an occupied time."
+      }
+    }
+  ],
+  "expectedResult": "The booking appears in All appointments with the patient, assigned staff member, date, and time you selected. Check the status to see whether it is Confirmed or still Pending.",
+  "troubleshooting": [],
+  "nextSteps": [],
+  "relatedTutorials": [],
+  "tags": [
+    "appointments",
+    "scheduling",
+    "calendar",
+    "front-desk"
+  ],
+  "createdAtMs": 1797520108987,
+  "updatedAtMs": 1797521678128
+}

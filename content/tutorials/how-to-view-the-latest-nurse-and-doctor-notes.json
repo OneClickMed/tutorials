@@ -1,0 +1,42 @@
+{
+  "title": "How to view the latest nurse and doctor notes",
+  "slug": "how-to-view-the-latest-nurse-and-doctor-notes",
+  "videoDescription": "Open the nurse and doctor notes available for an admitted patient.",
+  "subTopic": "Admission",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "doctor"
+  ],
+  "beforeYouStart": "Start with a patient on the In-patients list. Check the patient and admission before opening notes.",
+  "steps": [
+    {
+      "id": "step-find-admission",
+      "title": "Find the admitted patient",
+      "instructions": "Select Admission in the Doctor sidebar. On In-patients, use Search by name, Patient ID, or Internal ID. Select View patient details on the matching row."
+    },
+    {
+      "id": "step-review-nurse-notes",
+      "title": "Open the nurse notes",
+      "instructions": "Select Last Nurse's notes. The count beside the link shows how many nurse notes are available. Close the notes dialog when done."
+    },
+    {
+      "id": "step-review-doctor-notes",
+      "title": "Open the doctor notes",
+      "instructions": "Select Last Doctor’s notes. Review the available note, then close the dialog to return to the admission."
+    }
+  ],
+  "expectedResult": "Each link opens the notes available for that admission.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857608,
+  "relatedTutorials": [
+    {
+      "title": "How to add a clerking note for an admitted patient",
+      "href": "/tutorials/local-how-to-add-a-clerking-note"
+    },
+    {
+      "title": "How to view a patient’s latest record",
+      "href": "/tutorials/local-how-to-view-a-patients-latest-record"
+    }
+  ]
+}

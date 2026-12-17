@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import AppSidebar from './app-sidebar.jsx';
 
 const ROLES = [
@@ -15,11 +15,43 @@ const ROLES = [
   { label: 'Operations', icon: 'operations', val: 'operations' },
 ];
 
+function sidebarSections(pathname, signedIn, role) {
+  const isTutorials = pathname === '/tutorials' || pathname.startsWith('/tutorials/');
+  const activeRole = isTutorials ? ROLES.find((item) => item.val === role)?.val : null;
+
+  return [
+    {
+      label: 'Content',
+      items: [
+        { key: 'tutorials', label: 'Tutorials', icon: 'tutorials', href: '/tutorials', active: isTutorials && !activeRole },
+        ...(signedIn ? [
+          { key: 'dashboard', label: 'Dashboard', icon: 'dashboard', href: '/dashboard', active: pathname === '/dashboard' },
+        ] : []),
+      ],
+    },
+    {
+      label: 'Browse by',
+      items: ROLES.map(({ label, icon, val }) => ({
+        key: val,
+        label,
+        icon,
+        href: '/tutorials?role=' + val,
+        active: activeRole === val,
+      })),
+    },
+  ];
+}
+
+function TutorialSidebar({ pathname, signedIn, ...props }) {
+  const role = useSearchParams().get('role');
+  return <AppSidebar {...props} sections={sidebarSections(pathname, signedIn, role)} />;
+}
+
 export default function RootAppShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const [session, setSession] = useState(null);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarExpanded, setSidebarExpanded] = useState(false);
 
   const isLogin = pathname === '/login';
 
@@ -37,60 +69,22 @@ export default function RootAppShell({ children }) {
     loadSession();
   }, [isLogin, pathname]);
 
-  const staffName = session?.staffName || session?.uid || '';
-  const initials = staffName
-    .split(' ')
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2);
-
-  const sections = useMemo(
-    () => [
-      {
-        label: 'Content',
-        items: [
-          { key: 'tutorials', label: 'Tutorials', icon: 'tutorials', href: '/tutorials', active: pathname.startsWith('/tutorials') },
-          ...(session ? [{ key: 'dashboard', label: 'Dashboard', icon: 'dashboard', href: '/dashboard', active: pathname.startsWith('/dashboard') }] : []),
-        ],
-      },
-      {
-        label: 'Browse by',
-        items: ROLES.map(({ label, icon, val }) => ({
-          key: val,
-          label,
-          icon,
-          href: `/tutorials?role=${val}`,
-          active: false,
-        })),
-      },
-    ],
-    [pathname, session],
-  );
-
   if (isLogin) return children;
 
+  const sidebarProps = {
+    expanded: sidebarExpanded,
+    onExpandedChange: setSidebarExpanded,
+    onLogout: session ? async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      router.push('/login');
+    } : undefined,
+  };
+
   return (
-    <div className={`ocm-shell${sidebarCollapsed ? ' is-collapsed' : ''}`}>
-      <AppSidebar
-        variant="ocm"
-        brandName="OneClickMed"
-        brandSub="Tutorials"
-        brandLogoSrc="/oneclickmed-logo.png"
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
-        sections={sections}
-        footer={session ? {
-          initials,
-          name: staffName,
-          subLabel: 'Staff',
-          actionLabel: 'Logout',
-          onAction: async () => {
-            await fetch('/api/auth/logout', { method: 'POST' });
-            router.push('/login');
-          },
-        } : null}
-      />
+    <div className={'ocm-shell' + (sidebarExpanded ? '' : ' is-collapsed')}>
+      <Suspense fallback={<AppSidebar {...sidebarProps} sections={sidebarSections(pathname, !!session)} />}>
+        <TutorialSidebar {...sidebarProps} pathname={pathname} signedIn={!!session} />
+      </Suspense>
       {children}
     </div>
   );

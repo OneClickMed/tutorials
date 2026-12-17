@@ -1,0 +1,40 @@
+{
+  "title": "How to view the radiology queue",
+  "slug": "how-to-view-the-radiology-queue",
+  "videoDescription": "Open the imaging orders queue, filter it, and inspect an order.",
+  "subTopic": "Radiology",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [],
+  "beforeYouStart": "Use the Radiology module. The queue shows imaging orders for the active location.",
+  "steps": [
+    {
+      "id": "step-open-queue",
+      "title": "Open Imaging Orders",
+      "instructions": "On Department overview, select View queue in Priority distribution. This opens Imaging Orders."
+    },
+    {
+      "id": "step-filter-queue",
+      "title": "Find the orders you need",
+      "instructions": "Use Status, Request source, or Payment to filter the queue. Use Search patient, OCM ID, accession or exam to find a particular order."
+    },
+    {
+      "id": "step-open-order",
+      "title": "Check an order",
+      "instructions": "Match the patient and examination, then select View details on that row."
+    }
+  ],
+  "expectedResult": "The order detail opens for the intended imaging request.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857609,
+  "relatedTutorials": [
+    {
+      "title": "How to find a patient in Radiology",
+      "href": "/tutorials/local-how-to-find-a-patient-in-radiology"
+    },
+    {
+      "title": "How to upload a radiology scan",
+      "href": "/tutorials/local-how-to-upload-a-radiology-scan"
+    }
+  ]
+}

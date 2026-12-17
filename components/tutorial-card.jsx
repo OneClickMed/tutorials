@@ -14,16 +14,7 @@ const TAG_CLASS = {
   beta_health: 'tc__tag--beta-health',
 };
 
-const ROLE_COVERS = {
-  front_desk:  '/videobgs/2.png',
-  admin:       '/videobgs/3.png',
-  doctor:      '/videobgs/4.png',
-  nurse:       '/videobgs/5.png',
-  billing:     '/videobgs/2.png',
-  lab:         '/videobgs/3.png',
-  pharmacy:    '/videobgs/4.png',
-  operations:  '/videobgs/5.png',
-};
+const COVER_COLORS = ['ice', 'salmon', 'yellow', 'navy', 'lavender'];
 
 const ROLE_ALIAS = {
   frontdesk: 'front_desk',
@@ -50,27 +41,35 @@ function normalizeRole(value) {
   return ROLE_ALIAS[key] || key;
 }
 
+function getCoverColor(topic) {
+  let hash = 0;
+  for (const character of topic.trim().toLowerCase()) {
+    hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
+  }
+  return COVER_COLORS[hash % COVER_COLORS.length];
+}
+
 /* ─────────────────────────────────────────────────────────────────────────
    Component
 ───────────────────────────────────────────────────────────────────────── */
 export default function TutorialCard({ item, mode = 'view', href, onEdit, onDelete }) {
   const roleKey   = normalizeRole(item.role || item.category);
-  const cover     = ROLE_COVERS[roleKey]  || '/videobgs/2.png';
   const roleLabel = ROLE_DISPLAY[roleKey] || (item.role || item.category);
   const primaryTag = item.tags?.[0];
   const tagClass   = TAG_CLASS[primaryTag] || 'tc__tag--default';
 
-  /* ── shared thumbnail ── */
+  const topic = item.subTopic?.trim();
+  const coverColor = getCoverColor(topic || roleLabel || item.title || '');
+
   const thumb = (
-    <div className="tc__thumb">
-      <img src={cover} alt={item.title} loading="lazy" />
-      {mode === 'view' && (
-        <div className="tc__overlay">
-          <div className="tc__play">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M3 2L11 7L3 12V2Z" fill="currentColor"/>
-            </svg>
-          </div>
+    <div className={`tc__thumb tc__thumb--${coverColor}`}>
+      {topic && <p className="tc__cover-topic">{topic}</p>}
+      {mode === 'view' && item.videoLink && (
+        <div className="tc__play">
+          <span className="sr-only">Includes video</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 2L11 7L3 12V2Z" fill="currentColor" />
+          </svg>
         </div>
       )}
       {mode === 'edit' && (
@@ -108,6 +107,7 @@ export default function TutorialCard({ item, mode = 'view', href, onEdit, onDele
         {thumb}
         {body}
         <div className="tc__actions">
+          <Link href={href || `/tutorials/${item.id}`} className="tc__btn">View</Link>
           <button type="button" className="tc__btn" onClick={onEdit}>Edit</button>
           <button type="button" className="tc__btn tc__btn--danger" onClick={onDelete}>Delete</button>
         </div>

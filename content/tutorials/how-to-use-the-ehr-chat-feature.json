@@ -1,0 +1,46 @@
+{
+  "title": "How to use the EHR Chat feature",
+  "slug": "how-to-use-the-ehr-chat-feature",
+  "videoDescription": "Find a colleague, send a message in EHR Chat, and reopen the conversation.",
+  "subTopic": "Chat",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "front_desk",
+    "doctor",
+    "nurse",
+    "lab",
+    "pharmacy",
+    "admin"
+  ],
+  "beforeYouStart": "Chat is for staff conversations. Location assignments can affect which staff you can message.",
+  "steps": [
+    {
+      "id": "step-open-chat",
+      "title": "Open Chat",
+      "instructions": "Select Chat in the sidebar. The Chat screen opens with Conversations."
+    },
+    {
+      "id": "step-find-colleague",
+      "title": "Start a new chat or open a conversation",
+      "instructions": "Select New Chat. Use Search or start a new chat to look up a colleague by name, email, or role. Select the matching staff member. To open an existing thread, choose it under Conversations. If you are in New Chat, select Back to Chats first."
+    },
+    {
+      "id": "step-compose-message",
+      "title": "Write and send a message",
+      "instructions": "Check the recipient’s name, select Type message here, and write the message. Select the send icon or press Enter. Example: “Please let me know when Room 2 is ready.”"
+    },
+    {
+      "id": "step-verify-message",
+      "title": "Check the message in the thread",
+      "instructions": "Confirm that the message appears in the conversation. To return later, open Chat and select the conversation again.",
+      "note": {
+        "type": "tip",
+        "text": "If you see No staff found, check the search and your active location. An existing conversation can become read-only when you no longer share an active location."
+      }
+    }
+  ],
+  "expectedResult": "Your message appears in the selected staff conversation.",
+  "createdAtMs": 1797526336159,
+  "updatedAtMs": 1797526857603
+}

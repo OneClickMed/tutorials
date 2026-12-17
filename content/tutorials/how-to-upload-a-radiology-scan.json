@@ -1,0 +1,45 @@
+{
+  "title": "How to upload a radiology scan",
+  "slug": "how-to-upload-a-radiology-scan",
+  "videoDescription": "Attach a scan to the correct examination and verify that it appears under Images.",
+  "subTopic": "Radiology",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [],
+  "beforeYouStart": "Use the Radiology module and an account with permission to upload images. Have the scan file ready. A digital copy of a physical film is optional.",
+  "steps": [
+    {
+      "id": "step-open-examination",
+      "title": "Open the examination",
+      "instructions": "On Department overview, select Examinations. Find the patient and accession number, then select Open examination. Select Start examination if it has not started."
+    },
+    {
+      "id": "step-choose-result-format",
+      "title": "Set how the result is kept",
+      "instructions": "Under Equipment, set Result kept as to Digital images or Physical film to match the examination."
+    },
+    {
+      "id": "step-upload-images",
+      "title": "Upload the scan",
+      "instructions": "Under Image acquisition, select Upload images and choose the DICOM, JPEG, or PNG files. For JPEG or PNG, select the image source when asked “Where are these pictures from?”. Wait for the upload to finish."
+    },
+    {
+      "id": "step-verify-images",
+      "title": "Check the attached images",
+      "instructions": "Check the study count and preview under Image acquisition. If there are multiple studies, select a thumbnail to view the correct one."
+    }
+  ],
+  "expectedResult": "Image acquisition shows the linked study and its preview.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857602,
+  "relatedTutorials": [
+    {
+      "title": "How to view the radiology queue",
+      "href": "/tutorials/local-how-to-view-the-radiology-queue"
+    },
+    {
+      "title": "How to find a patient in Radiology",
+      "href": "/tutorials/local-how-to-find-a-patient-in-radiology"
+    }
+  ]
+}

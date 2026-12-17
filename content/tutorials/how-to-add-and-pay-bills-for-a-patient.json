@@ -1,0 +1,83 @@
+{
+  "title": "How to add and pay bills for a patient",
+  "slug": "how-to-add-and-pay-bills-for-a-patient",
+  "videoDescription": "Create a consultation bill for a checked-in patient and verify that their payment was recorded.",
+  "subTopic": "Billing",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "front_desk",
+    "billing"
+  ],
+  "beforeYouStart": "Creating a bill records the services owed. Front Desk creates the bill from a checked-in visit. If you are collecting an existing bill, start at “Find the bill in Payment Records”. Front Desk staff can collect payment when their account has Billing access.",
+  "steps": [
+    {
+      "id": "step-open-current-visit",
+      "title": "Open the checked-in visit",
+      "instructions": "From Front Desk Home, use Search by name, Patient ID, or Internal ID to find the patient. Confirm the visit and select View patient details."
+    },
+    {
+      "id": "step-select-bill-items",
+      "title": "Add the bill items",
+      "instructions": "In Patient Details, select Add Bill. In Consultation Payment, expand the relevant category and tick the service to add. Check Selected Items and the amounts before continuing.",
+      "note": {
+        "type": "tip",
+        "text": "If Add Bill is missing, check Payment Records for a consultation bill already on this visit. If the panel says it could not check for an existing bill, select Retry."
+      }
+    },
+    {
+      "id": "step-create-bill",
+      "title": "Create the bill",
+      "instructions": "Select Create Bill. Wait for the message confirming the consultation transaction was created. Payment is recorded in Billing."
+    },
+    {
+      "id": "step-open-bill",
+      "title": "Find the bill in Payment Records",
+      "instructions": "Select Billing in the sidebar. On Payment Records, search by patient name, Patient ID, or Internal ID. Match the bill to the patient and service, then select Make payment."
+    },
+    {
+      "id": "step-record-payment",
+      "title": "Choose the payment method and record it",
+      "instructions": "Review Patient balance and use Payment method to select the method the patient used. For a manual payment, select Confirm followed by the displayed amount after receiving the payment. If Payment deposit is available and the patient paid part of the balance, enter the amount received. For an OCM Pay option, select Send payment link and use Copy payment link to share it with the patient.",
+      "references": [
+        {
+          "title": "Online payments with OCM Pay",
+          "href": "https://github.com/OneClickMed/emr-webapp/blob/570c6f7ccf958a0dae3f817bfde631273883c8b5/docs/releases/whats-new-3.0.0.md#4-online-payments-with-ocm-pay"
+        }
+      ]
+    },
+    {
+      "id": "step-verify-payment",
+      "title": "Verify the payment and remaining balance",
+      "instructions": "After a manual payment, check for “Payment recorded”. For OCM Pay, check the bill after the patient pays. Review Patient balance before collecting anything else. If there is a balance left, the patient still owes that amount.",
+      "references": [
+        {
+          "title": "Bills, part payments and payer cover",
+          "href": "https://github.com/OneClickMed/emr-webapp/blob/570c6f7ccf958a0dae3f817bfde631273883c8b5/docs/releases/whats-new-3.0.0.md#3-bills-part-payments-and-payer-cover"
+        }
+      ]
+    }
+  ],
+  "expectedResult": "The consultation bill appears in Payment Records. Once payment is recorded or confirmed, the bill shows the updated patient balance.",
+  "prerequisites": [
+    {
+      "title": "How to check in existing patients",
+      "href": "/tutorials/local-how-to-check-in-existing-patients"
+    }
+  ],
+  "nextSteps": [
+    {
+      "title": "How to send a patient to the Nurse module",
+      "href": "/tutorials/local-how-to-send-a-patient-to-the-nurse-module",
+      "role": "front_desk"
+    }
+  ],
+  "relatedTutorials": [
+    {
+      "title": "How to view patient details",
+      "href": "/tutorials/local-how-to-view-patient-details"
+    }
+  ],
+  "createdAtMs": 1797526336157,
+  "updatedAtMs": 1797526857584
+}

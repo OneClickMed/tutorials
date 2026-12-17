@@ -1,0 +1,42 @@
+{
+  "title": "How to add a bed in Bed Management",
+  "slug": "how-to-add-a-bed",
+  "videoDescription": "Add a bed to the correct ward, room, and hospital location.",
+  "subTopic": "Bed Management",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "admin"
+  ],
+  "beforeYouStart": "Beds belong to a hospital location. Room and bed identifiers accept letters and numbers.",
+  "steps": [
+    {
+      "id": "step-open-bed-management",
+      "title": "Open Bed Management",
+      "instructions": "Select Beds in the sidebar. On Bed Management, select Add Bed."
+    },
+    {
+      "id": "step-enter-bed",
+      "title": "Choose the location and identify the bed",
+      "instructions": "Select the branch in Create in location. Choose Ward type, then enter Room number and Bed number. If you choose Other, enter Custom ward name.",
+      "note": {
+        "type": "tip",
+        "text": "For example, enter R02 as the room number and B01 as the bed number."
+      }
+    },
+    {
+      "id": "step-save-bed",
+      "title": "Save and find the bed",
+      "instructions": "Select Save. Back on Bed Management, set View location to the branch and check the new row."
+    }
+  ],
+  "expectedResult": "The bed appears under the selected location with its Bed Code, ward, room, and status.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857579,
+  "relatedTutorials": [
+    {
+      "title": "How to set up multiple locations",
+      "href": "/tutorials/local-how-to-set-up-multiple-locations"
+    }
+  ]
+}

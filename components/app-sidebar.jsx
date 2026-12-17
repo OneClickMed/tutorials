@@ -2,13 +2,10 @@
 
 import Link from 'next/link';
 
-function cx(variant, name) {
-  return variant === 'ocm' ? `ocm-sb-${name}` : `sb-${name}`;
-}
-
 function Icon({ name }) {
-  const common = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  const common = { width: 20, height: 20, 'aria-hidden': true, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
   switch (name) {
+    case 'logout': return <svg {...common}><path d="M10 17l5-5-5-5m5 5H3m12-8h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" /></svg>;
     case 'tutorials': return <svg {...common}><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M10 8l6 3-6 3z" /></svg>;
     case 'dashboard': return <svg {...common}><path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3h8v4h-8zM3 21h8v-4H3z" /></svg>;
     case 'front_desk': return <svg {...common}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M8 4v16" /></svg>;
@@ -23,101 +20,92 @@ function Icon({ name }) {
   }
 }
 
-function SidebarItem({ variant, item }) {
-  const className = `${cx(variant, 'item')}${item.active ? ' active' : ''}`;
-  const iconName = typeof item.icon === 'string' ? item.icon : '';
-  const content = (
-    <>
-      <span className={cx(variant, 'icon')}>
-        <Icon name={iconName} />
-      </span>
-      <span className={cx(variant, 'label')}>{item.label}</span>
-      {item.badge ? <span className={`${cx(variant, 'badge')}${item.badgeGray ? ` ${cx(variant, 'badge')}-gray` : ''}`}>{item.badge}</span> : null}
-    </>
-  );
-
-  if (item.href) {
-    return (
-      <Link href={item.href} className={className} onClick={item.onClick}>
-        {content}
-      </Link>
-    );
-  }
-
+function SidebarItem({ item, onNavigate }) {
   return (
-    <button type="button" className={className} onClick={item.onClick}>
-      {content}
-    </button>
+    <Link
+      href={item.href}
+      className={'ocm-sb-item' + (item.active ? ' active' : '')}
+      aria-current={item.active ? 'page' : undefined}
+      aria-label={item.label}
+      onClick={onNavigate}
+    >
+      <Icon name={item.icon} />
+      <span className="ocm-sb-label">{item.label}</span>
+    </Link>
   );
 }
 
 export default function AppSidebar({
-  variant = 'sb',
-  brandName,
-  brandSub,
-  brandLogoSrc,
-  collapsed = false,
-  onToggleCollapse,
+  expanded,
+  onExpandedChange,
   sections,
-  footer,
+  onLogout,
 }) {
+  function handleNavigation() {
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      onExpandedChange(false);
+    }
+  }
+
   return (
-    <aside className={`ocm-sidebar${collapsed ? ' is-collapsed' : ''}`}>
-      <div className={cx(variant, 'brand')}>
-        <div>
-          <div className={cx(variant, 'name')}>
-            {brandLogoSrc ? (
-              <img src={brandLogoSrc} alt={brandName || 'Brand logo'} className={cx(variant, 'brand-logo-img')} />
-            ) : (
-              brandName
-            )}
-          </div>
-          <div className={cx(variant, 'sub')}>{brandSub}</div>
-        </div>
-        <button
-          type="button"
-          className={cx(variant, 'collapse-btn')}
-          onClick={onToggleCollapse}
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            {collapsed ? (
-              <path d="M5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            ) : (
-              <path d="M9 3L5 7l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            )}
-          </svg>
-        </button>
-      </div>
+    <aside
+      className="ocm-sidebar"
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') onExpandedChange(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') onExpandedChange(false);
+      }}
+      onFocus={(event) => {
+        if (event.target.matches('.ocm-sb-item:focus-visible')) onExpandedChange(true);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(':hover')) {
+          onExpandedChange(false);
+        }
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onExpandedChange(false);
+      }}
+    >
+      <button
+        type="button"
+        className="ocm-sb-brand"
+        onClick={() => onExpandedChange(!expanded)}
+        aria-label={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
+        aria-expanded={expanded}
+        aria-controls="tutorial-navigation"
+      >
+        {expanded ? (
+          <>
+            <img src="/oneclickmed-logo.png" alt="" className="ocm-sb-brand-logo" />
+          </>
+        ) : (
+          <img src="/oneclickmed-icon.png" alt="" className="ocm-sb-brand-icon" />
+        )}
+      </button>
 
-      {sections.map((section) => (
-        <div className={cx(variant, 'section')} key={section.label}>
-          <div className={cx(variant, 'section-label')}>{section.label}</div>
-          {section.items.map((item) => <SidebarItem key={item.key} variant={variant} item={item} />)}
-        </div>
-      ))}
-
-      {footer && (
-        <div className={cx(variant, 'footer')}>
-          <div className={cx(variant, 'footer-body')}>
-
-            <div>
-              {footer.actionHref ? (
-              <Link href={footer.actionHref} className={cx(variant, 'logout')}>
-                {footer.actionLabel}
-              </Link>
-            ) : (
-              <button type="button" className={cx(variant, 'logout')} onClick={footer.onAction}>
-                {footer.actionLabel}
-              </button>
-            )}
-
+      <div className="ocm-sb-body">
+        <nav id="tutorial-navigation" className="ocm-sb-nav" aria-label="Tutorial navigation">
+          {sections.map((section) => (
+            <div className="ocm-sb-section" key={section.label}>
+              <div className="ocm-sb-section-label">{section.label}</div>
+              {section.items.map((item) => (
+                <SidebarItem key={item.key} item={item} onNavigate={handleNavigation} />
+              ))}
             </div>
+          ))}
+        </nav>
 
+        {onLogout && (
+          <div className="ocm-sb-footer">
+            <button type="button" className="ocm-sb-item" aria-label="Log out" onClick={onLogout}>
+              <Icon name="logout" />
+              <span className="ocm-sb-label">Log out</span>
+            </button>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </aside>
   );
 }

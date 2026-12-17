@@ -1,0 +1,51 @@
+{
+  "title": "How to view patient details",
+  "slug": "how-to-view-patient-details",
+  "videoDescription": "Find a patient’s record and review their details in Front Desk.",
+  "subTopic": "Patient records",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "front_desk"
+  ],
+  "beforeYouStart": "The Patients page shows records linked to your current location. Use Home if you are looking for a visit that is already checked in.",
+  "steps": [
+    {
+      "id": "step-open-patients",
+      "title": "Open the patient directory",
+      "instructions": "Select All Patients in the Front Desk sidebar. The Patients page opens."
+    },
+    {
+      "id": "step-search-patients",
+      "title": "Find the correct record",
+      "instructions": "Use Search by name, Patient ID, or Internal ID. If more than one person has the same name, verify the ID before opening a record."
+    },
+    {
+      "id": "step-open-patient-record",
+      "title": "Open and review Patient Information",
+      "instructions": "Select View Details on the correct row. On Patient Information, review Basic Information, Other Information, Insurance Information, and Emergency Information."
+    },
+    {
+      "id": "step-view-checked-in-patient",
+      "title": "Open details from a checked-in visit",
+      "instructions": "To work from an active visit, select Home in the Front Desk sidebar. Find the visit and select View patient details on its row. The Patient Details dialog opens with actions for that visit."
+    }
+  ],
+  "expectedResult": "Patient Information opens from the directory. Patient Details opens when you select an active visit from Home.",
+  "relatedTutorials": [
+    {
+      "title": "How to create a new patient",
+      "href": "/tutorials/local-how-to-create-a-new-patient"
+    },
+    {
+      "title": "How to check in existing patients",
+      "href": "/tutorials/local-how-to-check-in-existing-patients"
+    },
+    {
+      "title": "How to send a patient to the Nurse module",
+      "href": "/tutorials/local-how-to-send-a-patient-to-the-nurse-module"
+    }
+  ],
+  "createdAtMs": 1797526336156,
+  "updatedAtMs": 1797526857606
+}

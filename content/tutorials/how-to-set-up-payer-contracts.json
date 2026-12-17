@@ -1,0 +1,51 @@
+{
+  "title": "How to set up payer contracts",
+  "slug": "how-to-set-up-payer-contracts",
+  "videoDescription": "Create a payer contract with the agreed shares and dates.",
+  "subTopic": "Billing Setup",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "admin"
+  ],
+  "beforeYouStart": "A payer contract records how charges are split between the patient and a payer, such as an insurer or company.",
+  "steps": [
+    {
+      "id": "step-open-contracts",
+      "title": "Open Payers Contracts",
+      "instructions": "Select Payers Contracts in the sidebar, then select Add Contract."
+    },
+    {
+      "id": "step-choose-payer",
+      "title": "Choose the payer type",
+      "instructions": "In Add Payer Contract, set Payer Type to INSURANCE or COMPANY. For INSURANCE, select the Insurance Provider when applicable. Enter Contract Name."
+    },
+    {
+      "id": "step-enter-split",
+      "title": "Enter the split and effective dates",
+      "instructions": "Enter Patient (%) and Payer (%). The values must total 100. Set Effective From, add Effective To if applicable, and choose the Status that matches the contract.",
+      "note": {
+        "type": "tip",
+        "text": "For example, a 20% patient share and an 80% payer share total 100%. Use the actual signed terms for a live contract."
+      }
+    },
+    {
+      "id": "step-save-contract",
+      "title": "Save and review the contract",
+      "instructions": "Select Save. Check the Contract, Patient share, Payer share, Validity, and Status columns in the new row."
+    }
+  ],
+  "expectedResult": "Payers Contracts shows the saved contract with the entered shares, dates, and status.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857599,
+  "relatedTutorials": [
+    {
+      "title": "How to set up service payment",
+      "href": "/tutorials/local-how-to-set-up-service-payment"
+    },
+    {
+      "title": "How to process insurance claims",
+      "href": "/tutorials/local-how-to-process-insurance-claims"
+    }
+  ]
+}

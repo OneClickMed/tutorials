@@ -1,0 +1,38 @@
+{
+  "title": "How to view total patients",
+  "slug": "how-to-view-total-patients",
+  "videoDescription": "Find the total patient count and open the list for the hospital or a specific location.",
+  "subTopic": "Patients",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "admin"
+  ],
+  "beforeYouStart": "Total Patients shows linked patient records. The visit lists show checked-in or admitted patients.",
+  "steps": [
+    {
+      "id": "step-open-patients",
+      "title": "Check the Total Patients card",
+      "instructions": "Select Home in the admin sidebar and read the number on the Total Patients card."
+    },
+    {
+      "id": "step-view-total",
+      "title": "Select the Total Patients tab",
+      "instructions": "To see the records, select Patients in the sidebar and open the Total Patients tab."
+    },
+    {
+      "id": "step-filter-location",
+      "title": "Check the location and find a record",
+      "instructions": "If the location filter is available, choose All locations or select a branch. Use Search by name, Patient ID, or Internal ID to find an individual record."
+    }
+  ],
+  "expectedResult": "Home shows the Total Patients count. The Total Patients tab on Patients shows the records you can access.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857611,
+  "relatedTutorials": [
+    {
+      "title": "How to view patient details",
+      "href": "/tutorials/local-how-to-view-patient-details"
+    }
+  ]
+}

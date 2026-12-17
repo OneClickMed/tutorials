@@ -1,0 +1,57 @@
+{
+  "title": "How to send a patient to the Nurse module",
+  "slug": "how-to-send-a-patient-to-the-nurse-module",
+  "videoDescription": "Send a checked-in patient to the nurse waiting list and confirm the handoff.",
+  "subTopic": "Nurse handoff",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "front_desk"
+  ],
+  "beforeYouStart": "The Nursing module needs to be enabled. Check in the patient and make sure the required consultation bill is cleared for the visit. A consultation with nothing to pay can also be eligible.",
+  "steps": [
+    {
+      "id": "step-find-visit",
+      "title": "Open the patient’s active visit",
+      "instructions": "In Front Desk, select Home and locate the visit in the patient list. Select View patient details and verify the patient and visit."
+    },
+    {
+      "id": "step-check-bill",
+      "title": "Check that the visit is ready for Nursing",
+      "instructions": "If Patient Details offers Add Bill, create the consultation bill for the visit. If the consultation still has a patient balance, have Billing record the payment and reopen Patient Details."
+    },
+    {
+      "id": "step-send-to-nurse",
+      "title": "Send the patient to Nursing",
+      "instructions": "In Patient Details, select Send to nurse. Wait for “Patient sent to nurse waitlist”. The dialog closes after a successful handoff.",
+      "note": {
+        "type": "tip",
+        "text": "If Send to nurse is unavailable, check that Nursing is enabled, the visit is still at registration, and the required consultation bill is cleared."
+      }
+    },
+    {
+      "id": "step-verify-queue",
+      "title": "Verify the handoff",
+      "instructions": "Back on Front Desk Home, check that the visit shows Waiting for nurse. The receiving nurse can find the patient on the Waiting for Nurse tab on their Home screen."
+    }
+  ],
+  "expectedResult": "The patient’s visit moves to Waiting for nurse and is visible in the nurse waiting list.",
+  "prerequisites": [
+    {
+      "title": "How to check in existing patients",
+      "href": "/tutorials/local-how-to-check-in-existing-patients"
+    },
+    {
+      "title": "How to add and pay bills for a patient",
+      "href": "/tutorials/local-how-to-add-and-pay-bills-for-a-patient"
+    }
+  ],
+  "relatedTutorials": [
+    {
+      "title": "How to view patient details",
+      "href": "/tutorials/local-how-to-view-patient-details"
+    }
+  ],
+  "createdAtMs": 1797526336158,
+  "updatedAtMs": 1797526857596
+}

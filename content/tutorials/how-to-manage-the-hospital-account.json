@@ -1,0 +1,47 @@
+{
+  "title": "How to manage the hospital account",
+  "slug": "how-to-manage-the-hospital-account",
+  "videoDescription": "Review hospital account information and find the settings for locations, preferences, and security.",
+  "subTopic": "Account Management",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "admin"
+  ],
+  "beforeYouStart": "The tabs available depend on account access. The Overview tab contains the main hospital profile and security settings.",
+  "steps": [
+    {
+      "id": "step-open-account",
+      "title": "Open Account Management",
+      "instructions": "Select Account Management in the sidebar. Open the Overview tab."
+    },
+    {
+      "id": "step-review-overview",
+      "title": "Review the hospital information",
+      "instructions": "Check Contact person, Email addresses, and Address & documents. Use the edit controls on the relevant section if details need to change."
+    },
+    {
+      "id": "step-find-settings",
+      "title": "Open the settings you need",
+      "instructions": "Open the Locations tab to manage branches if you have access. Use the Preferences tab for settings such as Patient internal ID. After editing a preference, select Save preferences."
+    },
+    {
+      "id": "step-update-password",
+      "title": "Update the account password when needed",
+      "instructions": "In the Overview tab, find Security and select Update. Enter Current Password, New Password, and Confirm New Password, then select Update Password. Look for “Password updated successfully”."
+    }
+  ],
+  "expectedResult": "The account page shows the current hospital information and any saved changes.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857593,
+  "relatedTutorials": [
+    {
+      "title": "How to set up multiple locations",
+      "href": "/tutorials/local-how-to-set-up-multiple-locations"
+    },
+    {
+      "title": "How to add new staff",
+      "href": "/tutorials/local-how-to-add-new-staff"
+    }
+  ]
+}

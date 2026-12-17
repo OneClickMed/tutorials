@@ -1,0 +1,47 @@
+{
+  "title": "How to set up hospital inventory",
+  "slug": "how-to-set-up-hospital-inventory",
+  "videoDescription": "Add an admission inventory item and confirm its quantity and price.",
+  "subTopic": "Inventory",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "admin"
+  ],
+  "beforeYouStart": "Inventory is tracked by location. This guide adds one item under Admission Inventory.",
+  "steps": [
+    {
+      "id": "step-open-inventory",
+      "title": "Open the Admission Inventory tab",
+      "instructions": "Select Inventory in the sidebar, then open the Admission Inventory tab."
+    },
+    {
+      "id": "step-open-item-form",
+      "title": "Start a single-item entry",
+      "instructions": "Select Add Inventory Item, then select Add Single Item."
+    },
+    {
+      "id": "step-enter-item",
+      "title": "Enter the stock and price",
+      "instructions": "Confirm the target location. Enter Product Name, Quantity, and Base Price. If a contract price applies, select Add Price, then choose the Payer Contract and enter the Payer price."
+    },
+    {
+      "id": "step-save-item",
+      "title": "Save and verify the item",
+      "instructions": "Select Save. Look for “New Inventory Added”. Use Search by name on the Inventory page to find the item for the correct location."
+    }
+  ],
+  "expectedResult": "The item appears in Admission Inventory for the intended location.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857597,
+  "relatedTutorials": [
+    {
+      "title": "How to view pharmacy inventory",
+      "href": "/tutorials/local-how-to-view-pharmacy-inventory"
+    },
+    {
+      "title": "How to set up multiple locations",
+      "href": "/tutorials/local-how-to-set-up-multiple-locations"
+    }
+  ]
+}

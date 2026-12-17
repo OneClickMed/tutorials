@@ -1,0 +1,48 @@
+{
+  "title": "How to process insurance claims",
+  "slug": "how-to-process-insurance-claims",
+  "videoDescription": "Review a prepared claim and record its submission, insurer decision, and payments.",
+  "subTopic": "Insurance Claims",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "admin"
+  ],
+  "beforeYouStart": "Use an account with Insurance Claims access. Start with a prepared claim. Keep the insurer’s submission reference, decisions, and payment details ready when available.",
+  "steps": [
+    {
+      "id": "step-open-claim",
+      "title": "Find and open the claim",
+      "instructions": "Select Insurance Claims in the sidebar. On Claims Management, find the relevant row and select View details."
+    },
+    {
+      "id": "step-review-claim",
+      "title": "Review the claim information",
+      "instructions": "Check the patient, insurance, and visit information. Review Bill Items Ordered, Diagnoses, and Financial information. Address any blocking issues listed under Submission details."
+    },
+    {
+      "id": "step-record-submission",
+      "title": "Record the external submission",
+      "instructions": "Use Export PDF if you need a printable claim. Submit through the payer’s channel. In the EHR, select Mark as submitted, enter the submission details requested, then select Save update."
+    },
+    {
+      "id": "step-record-response",
+      "title": "Record the payer’s decision or payment",
+      "instructions": "Select Add status update. Choose the update that matches the payer’s response, such as Approved, Partially approved, Rejected, or Payer payment received. Enter the required details and select Save update."
+    },
+    {
+      "id": "step-check-history",
+      "title": "Verify the update",
+      "instructions": "Check Claim status updates and Financial information. Compare the recorded decision and amounts with the payer’s response."
+    }
+  ],
+  "expectedResult": "The claim shows the recorded submission and status updates, with the financial totals updated where applicable.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857594,
+  "relatedTutorials": [
+    {
+      "title": "How to set up payer contracts",
+      "href": "/tutorials/local-how-to-set-up-payer-contracts"
+    }
+  ]
+}

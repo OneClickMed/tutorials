@@ -1,67 +1,35 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { getDb } from '../lib/firebaseAdmin.js';
-import { indexTutorial } from '../lib/oneclickmed/algolia.js';
+import { readFile } from 'node:fs/promises';
 import { validateTutorialPayload } from '../lib/oneclickmed/config.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const seedPath = path.resolve(__dirname, '../../seeddata.js');
-
-function parseSeed(text) {
-  const trimmed = text.trim();
-  if (!trimmed.startsWith('[')) throw new Error('seeddata.js must contain a JSON array');
-  return JSON.parse(trimmed);
-}
+import { createLocalTutorial } from '../lib/oneclickmed/local-tutorials.js';
 
 async function run() {
-  const raw = await fs.readFile(seedPath, 'utf8');
-  const entries = parseSeed(raw);
-  if (!Array.isArray(entries) || entries.length === 0) {
-    console.log('No seed entries found.');
-    return;
-  }
+  const seedPath = new URL('../../seeddata.js', import.meta.url);
+  const entries = JSON.parse(await readFile(seedPath, 'utf8'));
+  if (!Array.isArray(entries)) throw new Error('Expected a JSON array in seeddata.js');
 
-  const db = getDb();
   let created = 0;
-  let indexed = 0;
+  let skipped = 0;
   let failed = 0;
 
-  for (const [i, item] of entries.entries()) {
-    const validated = validateTutorialPayload(item);
-    if (validated.errors.length) {
+  for (const [index, item] of entries.entries()) {
+    const { data, errors } = validateTutorialPayload(item || {});
+    if (errors.length || !data.slug) {
       failed += 1;
-      console.error(`Row ${i + 1} invalid: ${validated.errors.join('; ')}`);
+      console.error(`Row ${index + 1} invalid: ${errors.join('; ') || 'missing filename slug'}`);
       continue;
     }
 
     const now = Date.now();
-    const tutorialRef = db.collection('tutorials').doc();
-    const tutorial = {
-      ...validated.data,
-      createdAtMs: now,
-      updatedAtMs: now,
-      createdByUid: 'seed-script',
-      createdByName: 'Seed Script',
-    };
-
-    await tutorialRef.set(tutorial);
-    created += 1;
-
-    try {
-      const res = await indexTutorial({ id: tutorialRef.id, ...tutorial });
-      if (res?.ok) indexed += 1;
-      else console.warn(`Algolia skipped for row ${i + 1}: ${res?.reason || 'not indexed'}`);
-    } catch (err) {
-      console.error(`Algolia index failed for row ${i + 1}: ${err.message || err}`);
-    }
+    const tutorial = await createLocalTutorial({ ...data, createdAtMs: now, updatedAtMs: now }, data.slug);
+    if (tutorial) created += 1;
+    else skipped += 1;
   }
 
-  console.log(`Done. Created: ${created}, Indexed: ${indexed}, Failed validation: ${failed}`);
+  console.log(`Created ${created} local tutorials, skipped ${skipped} existing files, and found ${failed} invalid entries.`);
+  if (failed) process.exitCode = 1;
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
+run().catch((error) => {
+  console.error(error.message);
+  process.exitCode = 1;
 });

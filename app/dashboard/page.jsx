@@ -1,22 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import TutorialCard from '../../components/tutorial-card.jsx';
+import TutorialEditor, { TutorialRolesEditor } from '../../components/tutorial-editor.jsx';
+import { getTutorialRoles, getTutorialSteps } from '../../lib/oneclickmed/tutorial-details.js';
 
 /* ─── constants ─────────────────────────────────────────────────────────── */
-const ROLES = ['front_desk','admin','doctor','nurse','billing','lab','pharmacy','operations'];
-const ROLE_TITLES = {
-  front_desk: 'Front Desk', admin: 'Admin', doctor: 'Doctor', nurse: 'Nurse',
-  billing: 'Billing', lab: 'Lab Scientist', pharmacy: 'Pharmacist', operations: 'Operations',
-};
 const PRODUCT_OPTIONS = ['Beta Health', 'Digital Health EHR'];
 const STATUS_OPTIONS  = ['draft', 'published'];
 
 const DEFAULT_FORM = {
-  title: '', videoLink: '', videoDescription: '', videoBy: '', body: '',
-  product: 'Beta Health', role: 'front_desk', status: 'draft', tags: ['digital_health'],
+  title: '', videoLink: '', videoDescription: '', videoBy: '', subTopic: '',
+  product: 'Beta Health', roles: ['front_desk'], status: 'draft', tags: ['digital_health'],
+  steps: [], prerequisites: [], beforeYouStart: '', expectedResult: '', troubleshooting: [], nextSteps: [],
+  relatedTutorials: [], feedbackEnabled: false, showTableOfContents: null,
 };
 
 /* ─── component ─────────────────────────────────────────────────────────── */
@@ -32,6 +31,12 @@ export default function AdminDashboard() {
   const [editingId,  setEditingId]  = useState(null);
   const [modalOpen,  setModalOpen]  = useState(false);
   const [form,       setForm]       = useState(DEFAULT_FORM);
+  const [formError,  setFormError]  = useState('');
+  const formErrorRef = useRef(null);
+
+  useEffect(() => {
+    if (formError) formErrorRef.current?.focus();
+  }, [formError]);
 
   /* ── auth ── */
   useEffect(() => {
@@ -78,22 +83,21 @@ export default function AdminDashboard() {
   function startEdit(item) {
     setEditingId(item.id);
     setForm({
-      title: item.title || '',
-      videoLink: item.videoLink || '',
-      videoDescription: item.videoDescription || '',
-      videoBy: item.videoBy || '',
-      body: item.body || '',
-      product: item.product || 'Beta Health',
-      role: item.role || item.category || 'front_desk',
-      status: item.status || 'draft',
+      ...DEFAULT_FORM,
+      ...item,
+      body: '',
+      roles: getTutorialRoles(item),
+      steps: getTutorialSteps(item),
       tags: Array.isArray(item.tags) ? item.tags : [],
     });
+    setFormError('');
     setModalOpen(true);
   }
 
   function startCreate() {
     setEditingId(null);
     setForm(DEFAULT_FORM);
+    setFormError('');
     setModalOpen(true);
   }
 
@@ -101,10 +105,12 @@ export default function AdminDashboard() {
     setEditingId(null);
     setModalOpen(false);
     setForm(DEFAULT_FORM);
+    setFormError('');
   }
 
   async function onSubmit(e) {
     e.preventDefault();
+    setFormError('');
     setBusy(true);
     try {
       const body = {
@@ -123,7 +129,7 @@ export default function AdminDashboard() {
       closeModal();
       await loadTutorials();
     } catch (err) {
-      showToast('err', err.message || 'Save failed');
+      setFormError(err.message || 'Save failed');
     } finally {
       setBusy(false);
     }
@@ -239,72 +245,76 @@ export default function AdminDashboard() {
               </button>
             </div>
 
-            <form onSubmit={onSubmit} className="adm-form">
+            <form onSubmit={onSubmit} className="adm-form" onInvalidCapture={(event) => {
+              let section = event.target.closest('details');
+              while (section) {
+                section.open = true;
+                section = section.parentElement.closest('details');
+              }
+            }}>
 
               <div className="adm-form__field adm-form__field--full">
-                <label className="adm-form__label">Tutorial title <span className="adm-req">*</span></label>
-                <input className="adm-input" required placeholder="e.g. Creating radiology orders in the EMR"
+                <label className="adm-form__label" htmlFor="edit-title">Tutorial title <span className="adm-req">*</span></label>
+                <input id="edit-title" className="adm-input" required placeholder="e.g. Creating radiology orders in the EMR"
                   value={form.title} onChange={(e) => setForm((s) => ({ ...s, title: e.target.value }))} />
               </div>
 
               <div className="adm-form__field adm-form__field--full">
-                <label className="adm-form__label">Video link <span className="adm-req">*</span></label>
-                <input className="adm-input" required placeholder="https://youtu.be/…"
+                <label className="adm-form__label" htmlFor="edit-video-link">Video link</label>
+                <input id="edit-video-link" type="url" className="adm-input" placeholder="https://youtu.be/…"
                   value={form.videoLink} onChange={(e) => setForm((s) => ({ ...s, videoLink: e.target.value }))} />
               </div>
 
               <div className="adm-form__field">
-                <label className="adm-form__label">Description <span className="adm-req">*</span></label>
-                <input className="adm-input" required placeholder="Short description"
+                <label className="adm-form__label" htmlFor="edit-description">Description <span className="adm-req">*</span></label>
+                <input id="edit-description" className="adm-input" required placeholder="Short description"
                   value={form.videoDescription} onChange={(e) => setForm((s) => ({ ...s, videoDescription: e.target.value }))} />
               </div>
 
               <div className="adm-form__field">
-                <label className="adm-form__label">Presenter <span className="adm-req">*</span></label>
-                <input className="adm-input" required placeholder="Presenter name"
+                <label className="adm-form__label" htmlFor="edit-presenter">Presenter</label>
+                <input id="edit-presenter" className="adm-input" placeholder="Presenter name"
                   value={form.videoBy} onChange={(e) => setForm((s) => ({ ...s, videoBy: e.target.value }))} />
               </div>
 
               <div className="adm-form__field">
-                <label className="adm-form__label">Product</label>
-                <select className="adm-input" value={form.product} onChange={(e) => setForm((s) => ({ ...s, product: e.target.value }))}>
+                <label className="adm-form__label" htmlFor="edit-product">Product</label>
+                <select id="edit-product" className="adm-input" value={form.product} onChange={(e) => setForm((s) => ({ ...s, product: e.target.value }))}>
                   {PRODUCT_OPTIONS.map((p) => <option key={p} value={p}>{p}</option>)}
                 </select>
               </div>
 
-              <div className="adm-form__field">
-                <label className="adm-form__label">Role <span className="adm-req">*</span></label>
-                <select className="adm-input" value={form.role} onChange={(e) => setForm((s) => ({ ...s, role: e.target.value }))}>
-                  {ROLES.map((r) => <option key={r} value={r}>{ROLE_TITLES[r] || r}</option>)}
-                </select>
-              </div>
+              <label className="adm-form__field">
+                <span className="adm-form__label">Area</span>
+                <input className="adm-input" placeholder="e.g. Appointments"
+                  value={form.subTopic} onChange={(e) => setForm((s) => ({ ...s, subTopic: e.target.value }))} />
+              </label>
+
+              <TutorialRolesEditor roles={form.roles} onChange={(roles) => setForm((s) => ({ ...s, roles }))} />
 
               <div className="adm-form__field">
-                <label className="adm-form__label">Status</label>
-                <select className="adm-input" value={form.status} onChange={(e) => setForm((s) => ({ ...s, status: e.target.value }))}>
+                <label className="adm-form__label" htmlFor="edit-status">Status</label>
+                <select id="edit-status" className="adm-input" value={form.status} onChange={(e) => setForm((s) => ({ ...s, status: e.target.value }))}>
                   {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
 
               <div className="adm-form__field">
-                <label className="adm-form__label">Tags</label>
-                <input className="adm-input" placeholder="digital_health, beta_health"
+                <label className="adm-form__label" htmlFor="edit-tags">Tags</label>
+                <input id="edit-tags" className="adm-input" placeholder="digital_health, beta_health"
                   value={Array.isArray(form.tags) ? form.tags.join(', ') : ''}
                   onChange={(e) => setForm((s) => ({ ...s, tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean) }))} />
               </div>
 
-              <div className="adm-form__field adm-form__field--full">
-                <label className="adm-form__label">Body <span className="adm-req">*</span></label>
-                <textarea className="adm-input adm-textarea" required placeholder="Detailed tutorial body content…"
-                  value={form.body} onChange={(e) => setForm((s) => ({ ...s, body: e.target.value }))} />
-              </div>
+              <TutorialEditor form={form} onChange={(changes) => setForm((s) => ({ ...s, ...changes }))} />
 
+              {formError && <p ref={formErrorRef} tabIndex={-1} role="alert" className="adm-form__field--full tutorial-editor-error">{formError}</p>}
               <div className="adm-form__footer">
                 <button type="button" className="adm-btn-secondary" onClick={closeModal}>Cancel</button>
                 <button type="submit" className="adm-btn-primary" disabled={busy}>
                   {busy
                     ? <><span className="adm-btn-spinner" />Saving…</>
-                    : (editingId ? 'Save changes' : 'Publish tutorial')}
+                    : (editingId ? 'Save changes' : form.status === 'published' ? 'Publish tutorial' : 'Save draft')}
                 </button>
               </div>
 

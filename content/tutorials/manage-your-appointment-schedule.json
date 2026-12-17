@@ -1,0 +1,54 @@
+{
+  "title": "Manage your appointment schedule",
+  "videoDescription": "This guide is for staff who have My Schedules in Digital Health EHR. Staff schedules belong to the individual staff member. In the web app version covered by this guide, My Schedules appears in the doctor workspace.",
+  "subTopic": "Appointments",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "doctor"
+  ],
+  "tags": [
+    "appointments",
+    "scheduling",
+    "availability"
+  ],
+  "beforeYouStart": "Working period means the hours patients can book with you at a specific location.\n\nBlocked period means time inside your working hours that you want to keep free, such as a lunch break or meeting.\n\nException replaces your regular hours for a specific date or date range. Use it for time off, holidays, or a one-off change in hours.",
+  "steps": [
+    {
+      "id": "step-open-my-schedules",
+      "title": "Open My Schedules",
+      "instructions": "Select My Schedules in the sidebar. The My schedule screen opens on the Weekly schedule tab."
+    },
+    {
+      "id": "step-add-regular-hours",
+      "title": "Add your regular hours",
+      "instructions": "On the Weekly schedule tab, find the day you want to edit and select Working period. Choose a location and set the start and end times. Add another period if you work at a second location that day.\n\nExample: On Monday, set Main Clinic from 9:00 AM to 12:00 PM and West Clinic from 2:00 PM to 5:00 PM."
+    },
+    {
+      "id": "step-block-recurring-break",
+      "title": "Block a recurring break",
+      "instructions": "On the Weekly schedule tab, select Block time under the relevant day. Set the start and end times and enter a reason.\n\nExample: Block 10:30–11:00 AM on Mondays for a team meeting."
+    },
+    {
+      "id": "step-booking-preferences",
+      "title": "Choose when appointments start and how they’re approved",
+      "instructions": "Open the Booking preferences tab. Under Time between appointment starts, choose 15, 30, or 60 minutes. Turn on Automatically confirm bookings at open times to confirm free slots automatically. With it off, new bookings stay Pending until approved. Occupied times always need your approval.\n\nExample: With a 9:00 AM start and Every 30 minutes selected, the first available starts are 9:00, 9:30, and 10:00 AM if those times are open."
+    },
+    {
+      "id": "step-add-exception",
+      "title": "Add an exception",
+      "instructions": "Open the Exceptions tab and select Add exception. Select one date or the first and last dates of a range, then select Apply.\n\nTaking Friday off: Select that Friday and leave the exception without working periods. It shows Unavailable all day.\n\nWorking a shorter Friday: Select Edit exception → + Add working period, then set the location and hours. For example, choose Main Clinic, 9:00–11:00 AM."
+    },
+    {
+      "id": "step-save-schedule",
+      "title": "Save your schedule",
+      "instructions": "Select Save schedule and wait for “Schedule saved successfully.” If the page shows “Please correct the following:”, fix the listed issues and save again.",
+      "note": {
+        "type": "note",
+        "text": "Already have bookings? Schedule changes leave existing appointments in place. If you block a day that already has a booking, open Appointments and review it separately."
+      }
+    }
+  ],
+  "createdAtMs": 1797522856737,
+  "updatedAtMs": 1797522856737
+}

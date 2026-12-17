@@ -1,0 +1,64 @@
+{
+  "title": "How to create a new patient",
+  "slug": "how-to-create-a-new-patient",
+  "videoDescription": "Register a new patient at Front Desk and verify that the record is available.",
+  "subTopic": "Patient registration",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "front_desk"
+  ],
+  "beforeYouStart": "Registration creates the patient’s record. Check-in starts a visit for an existing record.",
+  "steps": [
+    {
+      "id": "step-open-registration",
+      "title": "Open Add New Patient",
+      "instructions": "Select Home in the Front Desk sidebar. On the Front Desk page, select Add New Patient."
+    },
+    {
+      "id": "step-basic-information",
+      "title": "Enter the patient’s basic information",
+      "instructions": "On the Basic Information tab, enter First name and Last name, then select Gender and Date of birth. Complete any other fields marked with an asterisk, including Internal patient ID if your hospital requires it. Select Continue.",
+      "note": {
+        "type": "tip",
+        "text": "A red exclamation mark beside a tab indicates fields to correct. Check the messages under those fields before continuing."
+      }
+    },
+    {
+      "id": "step-optional-information",
+      "title": "Add other information and an emergency contact",
+      "instructions": "On the Other Information tab, add details such as Home address if available. Select Continue to open the Emergency Contact tab. Add the contact’s Full name, Contact phone number, and Relationship if applicable, then select Continue."
+    },
+    {
+      "id": "step-coverage",
+      "title": "Review insurance and company coverage",
+      "instructions": "On the Insurance / Coverage details tab, review Does this patient have insurance? and Does this patient have company coverage? For insurance, select the Insurance name and enter the Insurance number where applicable. For company coverage, select the Company contract and enter the Company identifier where applicable."
+    },
+    {
+      "id": "step-save-record",
+      "title": "Save and verify the patient record",
+      "instructions": "Select Save details. Wait for “Patient has successfully been registered.” The registration form closes. To review the record, open All Patients and search for the patient.",
+      "references": [
+        {
+          "title": "Patient registration and Beta Health",
+          "href": "https://github.com/OneClickMed/emr-webapp/blob/570c6f7ccf958a0dae3f817bfde631273883c8b5/docs/releases/whats-new-3.0.0.md#6-patient-registration-and-beta-health"
+        }
+      ]
+    }
+  ],
+  "expectedResult": "The app confirms registration. The patient’s record is available in All Patients.",
+  "nextSteps": [
+    {
+      "title": "How to check in existing patients",
+      "href": "/tutorials/local-how-to-check-in-existing-patients"
+    }
+  ],
+  "relatedTutorials": [
+    {
+      "title": "How to view patient details",
+      "href": "/tutorials/local-how-to-view-patient-details"
+    }
+  ],
+  "createdAtMs": 1797526336155,
+  "updatedAtMs": 1797526857590
+}

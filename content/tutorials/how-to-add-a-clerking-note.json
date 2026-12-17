@@ -1,0 +1,38 @@
+{
+  "title": "How to add a clerking note for an admitted patient",
+  "slug": "how-to-add-a-clerking-note",
+  "videoDescription": "Open an active admission, write a clerking note, and confirm it saved.",
+  "subTopic": "Admission",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "doctor"
+  ],
+  "beforeYouStart": "A clerking note records a doctor’s assessment during an admission. Open the correct active admission before starting.",
+  "steps": [
+    {
+      "id": "step-open-admission",
+      "title": "Open the admission",
+      "instructions": "Select Admission in the Doctor sidebar. On In-patients, search for the patient and select View patient details."
+    },
+    {
+      "id": "step-write-clerking",
+      "title": "Start New Clerking",
+      "instructions": "Select New Clerking. Complete the relevant clinical sections and review the entry before saving."
+    },
+    {
+      "id": "step-save-clerking",
+      "title": "Save the clerking note",
+      "instructions": "Select Save clerking. Wait for “Clerking saved successfully” and confirm that the admission view returns."
+    }
+  ],
+  "expectedResult": "The clerking note saves for the selected admission and the editor closes.",
+  "createdAtMs": 1797526712494,
+  "updatedAtMs": 1797526857582,
+  "relatedTutorials": [
+    {
+      "title": "How to view the latest nurse and doctor notes",
+      "href": "/tutorials/local-how-to-view-the-latest-nurse-and-doctor-notes"
+    }
+  ]
+}

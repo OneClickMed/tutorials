@@ -1,0 +1,72 @@
+{
+  "title": "How to check in existing patients",
+  "slug": "how-to-check-in-existing-patients",
+  "videoDescription": "Find an existing patient and check them in by starting or resuming a visit.",
+  "subTopic": "Patient check-in",
+  "product": "Digital Health EHR",
+  "status": "published",
+  "roles": [
+    "front_desk"
+  ],
+  "beforeYouStart": "A check-in starts a visit using the patient’s existing record. Have the patient’s OCM ID or Internal ID and confirm you are working at the correct location.",
+  "steps": [
+    {
+      "id": "step-open-lookup",
+      "title": "Start with the existing patient",
+      "instructions": "Select Home in the Front Desk sidebar. On the Front Desk page, select Start with Existing Patient."
+    },
+    {
+      "id": "step-verify-patient",
+      "title": "Verify the patient’s ID",
+      "instructions": "In Verify Existing, enter the patient’s OCM ID or Internal ID in Patient ID / Internal ID, then select Verify. Check that the name in Patient Details matches the patient.",
+      "note": {
+        "type": "tip",
+        "text": "If Link Patient Account opens, confirm the patient’s full name and select Link Patient. Patient Details opens after the link succeeds."
+      }
+    },
+    {
+      "id": "step-start-visit",
+      "title": "Proceed with the visit",
+      "instructions": "In Patient Details, select Proceed with visit. If Confirm visit insurance opens, review the insurance details and select Use For This Visit or Do Not Use For Visit as appropriate."
+    },
+    {
+      "id": "step-review-open-visit",
+      "title": "Review an existing visit if prompted",
+      "instructions": "If Open visit found appears, select Resume Existing Visit to continue that visit, or Start New Visit if the patient needs a new one. When resuming, find the visit in the Home patient list."
+    },
+    {
+      "id": "step-verify-check-in",
+      "title": "Confirm the check-in",
+      "instructions": "When you start a new visit, wait for “Visit created successfully”. Return to the Front Desk Home list and find the patient’s visit. Verify the patient and check-in time before opening it.",
+      "references": [
+        {
+          "title": "Patient flow",
+          "href": "https://github.com/OneClickMed/emr-webapp/blob/570c6f7ccf958a0dae3f817bfde631273883c8b5/docs/releases/whats-new-3.0.0.md#7-patient-flow"
+        }
+      ]
+    }
+  ],
+  "expectedResult": "The patient has an active visit in the Front Desk Home list. A newly created visit displays a success message.",
+  "relatedTutorials": [
+    {
+      "title": "How to create a new patient",
+      "href": "/tutorials/local-how-to-create-a-new-patient"
+    },
+    {
+      "title": "How to view patient details",
+      "href": "/tutorials/local-how-to-view-patient-details"
+    }
+  ],
+  "nextSteps": [
+    {
+      "title": "How to add and pay bills for a patient",
+      "href": "/tutorials/local-how-to-add-and-pay-bills-for-a-patient"
+    },
+    {
+      "title": "How to send a patient to the Nurse module",
+      "href": "/tutorials/local-how-to-send-a-patient-to-the-nurse-module"
+    }
+  ],
+  "createdAtMs": 1797526336156,
+  "updatedAtMs": 1797526857589
+}
